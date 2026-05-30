@@ -4,8 +4,8 @@ This repository contains the replica and refactorization of the original code fr
 ## TODO
 - [ ] Project structure
 - [ ] Adaptation of the code
-    - [ ] Experiment A1
-    - [ ] Experiment A2
+    - [x] Experiment A1
+    - [x] Experiment A2
     - [ ] Experiment B
 - [ ] Graphs & interpretation
 
