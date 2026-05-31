@@ -6,7 +6,7 @@ This repository contains the replica and refactorization of the original code fr
 - [ ] Adaptation of the code
     - [x] Experiment A1
     - [x] Experiment A2
-    - [ ] Experiment B
+    - [x] Experiment B
 - [ ] Graphs & interpretation
 
 ## Project Structure
