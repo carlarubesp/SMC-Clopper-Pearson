@@ -277,8 +277,7 @@ all_results = {
 project_root = os.path.dirname(src_root) 
 data_dir = os.path.join(project_root, "results", "data")
 os.makedirs(data_dir, exist_ok=True)
-json_path = os.path.join(data_dir, "ex-B-results.csv")
-
+json_path = os.path.join(data_dir, "ex-B-results.json")
 with open(json_path, "w") as f:
     json.dump(all_results, f, indent=2)
 print(f"\nResults saved to: {json_path}")
