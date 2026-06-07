@@ -3,8 +3,8 @@
 # Inputs:  ex-A1-results.csv, ex-A2-results.csv, ex-B-results.csv
 # Outputs: figures/fig2_avg_simulations.png, fig3_soundness.png,
 #          figB_case_studies.png, figB_savings.png, fig_summary.png
-# Usage:   python plot_replication.py
-#          python plot_replication.py --a1 path/a1.csv --a2 path/a2.csv --b path/b.csv --out figures/
+# Usage:   python plot_results.py
+#          python plot_results.py --a1 path/a1.csv --a2 path/a2.csv --b path/b.csv --out figures/
 
 import argparse
 import json
