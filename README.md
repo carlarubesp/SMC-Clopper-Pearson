@@ -17,7 +17,8 @@ The codebase has been reorganized into a modular structure that separates system
 
 ## Algorithms
  
-| Algorithm | Strategy | Global avg. simulations (ε = δ = 0.1) | Reduction vs. Okamoto |
+| Algorithm | Strategy | Global avg. simulations (ε = δ = 0.1) | Reduction vs. Okamoto || Parameter | Original | This replication | Notes |
+
 |-----------|----------|--------------------------------------|----------------------|
 | Okamoto bound | Fixed conservative bound; always uses `M` samples regardless of `p` | 150 | — |
 | **Simple** | Computes an interval-sensitive Clopper-Pearson bound; exploits a known prior constraint `[a, b]` on `p` to derive a tighter sample size | 76 | **49.3%** |
@@ -125,7 +126,7 @@ The Simple and Adaptive algorithms exploit the Clopper-Pearson interval to deriv
  
 The Simple algorithm achieves a flat, near-constant ~49% reduction across all values of `p` because it uses a fixed interval `[0, 1]` to compute the bound once and always draws the same number of samples. The Adaptive algorithm is slightly less efficient on average (it needs a pilot sample), but gains the ability to adapt to the problem instance. The Massart algorithm is highly competitive when `p` is near 0 or 1, but its sequential nature causes it to approach — and occasionally reach — the Okamoto bound as `p` approaches 0.5.
  
-> **Associated figure:** `results/plots/plots_fig2_avg_simulations.png`
+> **Associated figure:** `results/plots/fig2_avg_simulations.png`
  
 ---
 
@@ -140,7 +141,7 @@ Both the Simple and Adaptive algorithms promise that the output estimate falls w
  
 **Outcome:** Both the Simple and Adaptive algorithms are confirmed sound. The empirical failure rate remains strictly below the threshold `δ = 0.05` for all tested values of `p`. As predicted by theory, the failure rate peaks near `p = 0.5` — where estimation is hardest — and approaches zero at both extremes.
  
-> **Associated figure:** `results/plots/plots_fig3_soundness.png`
+> **Associated figure:** `results/plots/fig3_soundness.png`
  
 ---
 
@@ -174,7 +175,7 @@ Six parameter configurations are tested (P10–P15), covering a range of motion 
  
 Results are consistent with the values reported in Table V of the original paper, validating both the correctness of the replication and the practical applicability of the proposed algorithms.
  
-> **Associated figures:** `results/plots/plots_figB_case_studies.png` and `results/plots/plots_figB_savings.png`
+> **Associated figures:** `results/plots/figB_case_studies.png` and `results/plots/figB_savings.png`
  
 ---
 
@@ -221,8 +222,8 @@ The experiment parameters were adjusted from the original paper's values to allo
 | `ε`, `δ` (A2) | 0.01 | 0.05 | Relaxed bounds; reduces required `n1` from ~14,000 to ~402 |
 | `round_num` (A2) | 100,000 | 1,000 | Reduced to compensate for the larger `n1` in the original |
 | `p_step` (A2) | 0.01 | 0.05 | Coarser sweep |
-| `round_num` (B, fast) | ~1,000 | 100 | Sufficient for consistent per-run statistics |
-| `round_num` (B, slow) | ~1,000 | 20 | Applied to Grid World `time` query with `return_p ≥ 0.6` (~6 ms/sim) |
+| `round_num` (B, fast) | 100 | 100 | Unchanged; sufficient for consistent per-run statistics |
+| `round_num` (B, slow) | 100 | 20  | Reduced for Grid World `time` query with `return_p ≥ 0.6` (~6 ms/sim) |
  
 The random seed is fixed to `42` across all experiments for reproducibility.
  
