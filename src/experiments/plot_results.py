@@ -26,8 +26,8 @@ COLORS = {
 }
 LABELS = {
     "okamoto":  "Okamoto bound",
-    "simple":   "Simple (ours)",
-    "adaptive": "Adaptive (ours)",
+    "simple":   "Simple (Bu & Sun)",
+    "adaptive": "Adaptive (Bu & Sun)",
     "massart":  "Massart sequential",
 }
 LINESTYLES = {
@@ -71,8 +71,12 @@ def _read_meta(path):
             if not line.startswith("#"):
                 break
             line = line.lstrip("# ").strip()
-            if "=" in line:
-                k, v = line.split("=", 1)
+            # A header line can hold several comma-separated key=value pairs
+            # (e.g. "eps=0.1, delta=0.1, round_num=1000")
+            for pair in line.split(","):
+                if "=" not in pair:
+                    continue
+                k, v = pair.split("=", 1)
                 try:
                     meta[k.strip()] = float(v.strip())
                 except ValueError:
@@ -341,7 +345,13 @@ def plot_fig_case_studies(json_path, out_dir):
         for k in keys:
             entry = model_data.get(k, {})
             for algo in ALGO_ORDER:
-                out[algo].append(entry.get(algo, {}).get(field, 0))
+                algo_data = entry.get(algo, {})
+                value = algo_data.get(field, 0)
+                if field == "time_s":
+                    # time_s is the total over all rounds; Table V reports the
+                    # average time of one estimation, so divide by round_num
+                    value = value / max(len(algo_data.get("estimates", [])), 1)
+                out[algo].append(value)
         return out
 
     zc_sims  = _extract(data["zeroconf"],   zc_keys, "avg_sims")
@@ -355,7 +365,7 @@ def plot_fig_case_studies(json_path, out_dir):
     fig, axes = plt.subplots(2, 2, figsize=(15, 10))
     fig.suptitle(
         f"Experiment B — Case studies (ε={eps}, δ={delta})\n"
-        "Filled bars = replication  |  Dashed outline = paper (Table V)",
+        "Filled bars = replication  |  Dashed outline = paper (Table V, different hardware)",
         fontsize=12, y=1.01,
     )
 
@@ -363,13 +373,13 @@ def plot_fig_case_studies(json_path, out_dir):
                ylabel="Average simulations", title="IPv4 Zeroconf — Simulations",
                paper_ref=PAPER_SIMS_ZC)
     _bar_group(axes[0, 1], zc_xlabels, zc_times,
-               ylabel="Time (s)", title="IPv4 Zeroconf — Running time",
+               ylabel="Time per estimation (s)", title="IPv4 Zeroconf — Running time per estimation",
                paper_ref=PAPER_TIME_ZC)
     _bar_group(axes[1, 0], gw_xlabels, gw_sims,
                ylabel="Average simulations", title="Grid World — Simulations",
                paper_ref=PAPER_SIMS_GW)
     _bar_group(axes[1, 1], gw_xlabels, gw_times,
-               ylabel="Time (s)", title="Grid World — Running time",
+               ylabel="Time per estimation (s)", title="Grid World — Running time per estimation",
                paper_ref=PAPER_TIME_GW)
 
     fig.tight_layout()

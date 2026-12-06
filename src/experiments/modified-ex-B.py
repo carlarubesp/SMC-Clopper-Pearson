@@ -7,9 +7,14 @@ import time
 import json
 import sys
 import os
+import random
 import numpy as np
 
-np.random.seed(42)
+# Both RNGs are seeded: the models (zeroconf, grid_world) use Python's `random`,
+# while exponential waiting times in grid_world use NumPy.
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
 
 src_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(src_root)
